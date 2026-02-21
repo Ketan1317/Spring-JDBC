@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+<!--    DEFINATION : Autowiring is a feature where Spring automatically injects a dependency by matching rules (type, name, or qualifiers).-->
+
+<!--This is With help of ANNOTATIONS-->
+<!--    Autowiring rules are strict:-->
+<!--    If exactly ONE candidate exists byType → inject it-->
+<!--    If ZERO exist → fail-->
+<!--    If MORE THAN ONE exist → fail-->
+    <context:annotation-config/>
+    <bean class="com.springcore.autowiring.Address" name="address2" p:state="Haryana" p:city="Sonipat"/>
+    <bean class="com.springcore.autowiring.Emp" name="emp2"/>
+
+
+    <!--This is AutoWiring Using XML file -->
+    <bean class="com.springcore.autowiring.Address" name="address1" p:city="Sangrur" p:state="Punjab"/>
+    <!--    byName -> It says that both the variable name and bean name should be same, it checks poori xml config mein same name ki koi bean hai -->
+    <!--    byType -> It checks the ref Type, It checks poori xml config mein same type ki koi bean hai-->
+    <!--    no -> Spring does NOT inject dependencies automatically-->
+    <!--    constructor -> Spring injects dependencies using the constructor parameters -->
+    <bean class="com.springcore.autowiring.Emp" name="emp1" autowire="byName" />
+
+</beans>

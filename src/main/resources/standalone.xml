@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:p="http://www.springframework.org/schema/p" xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd">
+
+<!--    StandAlone List-->
+    <util:list list-class="java.util.LinkedList" id="bestFriends">
+        <value>Ketan</value>
+        <value>Fani</value>
+        <value>Garvit</value>
+    </util:list>
+<!--    Standalone HashMap-->
+    <util:map map-class="java.util.HashMap" id="fee">
+        <entry key="Ketan" value="120000"/>
+        <entry key="Tushar" value="65000"/>
+    </util:map>
+<!--    Standlone properties-->
+    <util:properties id="props">
+        <prop key="url">https://www.wikipedia.com</prop>
+        <prop key="hashCode">#@32$2#%53</prop>
+    </util:properties>
+
+    <bean class="com.springcore.standAlone.Person" name="person1">
+        <property name="friends" ref="bestFriends"/>
+    </bean>
+    <bean class="com.springcore.standAlone.Person" name="properties">
+        <property name="properties" ref="props"/>
+    </bean>
+    <bean class="com.springcore.standAlone.Person" name="fees">
+        <property name="fees" ref="fee"/>
+    </bean>
+
+
+
+</beans>

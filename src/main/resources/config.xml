@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+<!--    This is our bean and with the help of setter injection-->
+    <bean class="com.springcore.Student" name="Student1" p:id="1148" p:name="Gaurav" p:address="Rohtak">
+
+    </bean>
+    <bean class="com.springcore.Student" name="Student2">
+        <property name="id">
+            <value>1190</value>
+        </property>
+        <property name="name">
+            <value>Ketan Goyal</value>
+        </property>
+        <property name="address">
+            <value>Sangrur</value>
+        </property>
+
+    </bean>
+    <bean class="com.springcore.Student" name="Student3">
+        <property name="id" value="1145"/>
+        <property name="name" value="Garvit"/>
+        <property name="address" value="Sonipat"/>
+    </bean>
+
+
+</beans>
